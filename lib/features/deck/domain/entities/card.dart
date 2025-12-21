@@ -151,13 +151,14 @@ class FlashCard extends Equatable {
   }
 
   /// Update this card with FSRS scheduling data
-  FlashCard withFsrsCard(fsrs.Card fsrsCard, DateTime now) {
+  /// [isLapse] should be true when the user rated "Again" (failed the card)
+  FlashCard withFsrsCard(fsrs.Card fsrsCard, DateTime now, {bool isLapse = false}) {
     return copyWith(
       due: fsrsCard.due.millisecondsSinceEpoch,
-      stability: fsrsCard.stability,
-      difficulty: fsrsCard.difficulty,
-      reps: fsrsCard.reps,
-      lapses: fsrsCard.lapses,
+      stability: fsrsCard.stability ?? 0,
+      difficulty: fsrsCard.difficulty ?? 0,
+      reps: reps + 1,
+      lapses: isLapse ? lapses + 1 : lapses,
       lastReview: now.toUtc().millisecondsSinceEpoch,
       state: CardState.fromFsrs(fsrsCard.state),
       modifiedAt: now.toUtc().millisecondsSinceEpoch,

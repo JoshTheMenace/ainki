@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_html/flutter_html.dart';
 
+import '../../../../scheduler/scheduler_service.dart';
 import '../../../deck/domain/entities/review_log.dart';
 import '../../../deck/presentation/providers/deck_provider.dart';
 import '../../domain/study_session.dart';

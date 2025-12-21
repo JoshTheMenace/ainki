@@ -134,9 +134,9 @@ class DeckListScreen extends ConsumerWidget {
   }
 
   Future<void> _importDeck(BuildContext context, WidgetRef ref) async {
+    // Use FileType.any because .apkg is not a recognized MIME type on Android
     final result = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ['apkg'],
+      type: FileType.any,
     );
 
     if (result == null || result.files.isEmpty) return;
@@ -145,6 +145,14 @@ class DeckListScreen extends ConsumerWidget {
     if (file.path == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Could not access file')),
+      );
+      return;
+    }
+
+    // Manually check for .apkg extension
+    if (!file.path!.toLowerCase().endsWith('.apkg')) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please select an Anki deck file (.apkg)')),
       );
       return;
     }

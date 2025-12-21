@@ -127,15 +127,16 @@ class SchedulerService {
     }
 
     // Create updated card
+    final isLapse = rating == ReviewRating.again;
     final updatedCard = card.copyWith(
       state: newState,
       queue: newQueue,
       due: nextDue.millisecondsSinceEpoch,
       interval: interval.inDays,
-      stability: updatedFsrsCard.stability,
-      difficulty: updatedFsrsCard.difficulty,
-      reps: updatedFsrsCard.reps,
-      lapses: updatedFsrsCard.lapses,
+      stability: updatedFsrsCard.stability ?? 0,
+      difficulty: updatedFsrsCard.difficulty ?? 0,
+      reps: card.reps + 1,
+      lapses: isLapse ? card.lapses + 1 : card.lapses,
       lastReview: reviewTime.millisecondsSinceEpoch,
       modifiedAt: reviewTime.millisecondsSinceEpoch,
     );
@@ -212,8 +213,7 @@ class SchedulerService {
     map['due'] = DateTime.fromMillisecondsSinceEpoch(card.due, isUtc: true).toIso8601String();
     map['stability'] = card.stability;
     map['difficulty'] = card.difficulty;
-    map['reps'] = card.reps;
-    map['lapses'] = card.lapses;
+    // Note: FSRS 2.0 doesn't track reps/lapses - we track them ourselves in FlashCard
 
     // Map our state to FSRS state
     switch (card.state) {
